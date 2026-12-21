@@ -1,33 +1,258 @@
-<!doctype html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>LUKE 制作サンプル一覧</title><style>body{font-family:sans-serif;margin:0;background:#f6f6f4;color:#222}header{padding:48px 6vw 8px}h1{font-size:32px}.note{color:#666}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding:24px 6vw 60px}.card{background:#fff;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 10px #0001}.card img{width:100%;aspect-ratio:4/3;object-fit:cover}.b{padding:16px}.b span{font-size:12px;color:#888}h2{font-size:19px;margin:6px 0}p{margin:4px 0;font-size:14px}.f{color:#555}.p{font-weight:700}</style></head><body><header><h1>LUKE 制作サンプル一覧</h1><p class='note'>すべてサンプル制作です。表示は架空名・サンプルデータで、実在の企業・店舗ではありません。画面サンプルであり、外部サービスとの実連携は含みません。各作品をクリックすると実際に触れるデモが開きます。</p></header><!--demo-interactive-->
-<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:6px 6vw 0;font-family:sans-serif">
- <button class="dmf" data-f="all" style="border:1.5px solid #222;background:#222;color:#fff;border-radius:999px;padding:9px 20px;font-size:15px;cursor:pointer">すべて（14作品）</button>
- <button class="dmf" data-f="web" style="border:1.5px solid #bbb;background:#fff;border-radius:999px;padding:9px 20px;font-size:15px;cursor:pointer">Webサイト・LP（8）</button>
- <button class="dmf" data-f="app" style="border:1.5px solid #bbb;background:#fff;border-radius:999px;padding:9px 20px;font-size:15px;cursor:pointer">業務アプリ（6）</button>
- <input id="dmSearch" placeholder="業種・キーワードで検索（例：美容、予約、AI）" style="flex:1;min-width:220px;border:1.5px solid #ccc;border-radius:999px;padding:10px 18px;font-size:15px">
- <span id="dmCount" style="color:#666;font-size:14px"></span>
-</div>
-<p style="padding:14px 6vw 0;color:#555;font-family:sans-serif;font-size:15px">各作品は3画面構成です。開いた画面の下部タブで画面を切り替え、「▶ 実際に触ってみる」から予約・絞り込み・集計などの操作を試せます。</p>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUKE 制作サンプル一覧｜Webサイト・業務アプリ・AI導入</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Zen Kaku Gothic New','Noto Sans CJK JP',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.samplebar{background:var(--ink);color:#fff;font-size:12.5px;text-align:center;padding:7px 14px;letter-spacing:.06em}
+.samplebar a{color:#ffd98a;font-weight:700}
+header.site{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.hbar{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{font-family:var(--font);font-size:21px;white-space:nowrap;flex:none;font-weight:700;letter-spacing:.08em;text-decoration:none;line-height:1.25}
+.logo small{display:block;font-size:9.5px;letter-spacing:.34em;color:var(--acc);font-family:'Zen Kaku Gothic New',sans-serif}
+nav.main{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav.main a{text-decoration:none;font-size:14.5px;font-weight:700;padding:8px 14px;border-radius:999px}
+nav.main a.on{background:var(--ink);color:var(--bg)}
+nav.main a:hover{background:var(--soft)}
+.btn{display:inline-block;background:var(--acc2);color:#fff;text-decoration:none;font-weight:700;padding:15px 32px;border-radius:var(--radius);border:0;font-size:16px;cursor:pointer}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.hero{padding:64px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:.34em;color:var(--acc);font-weight:700;margin-bottom:18px}
+h1{font-family:var(--font);font-size:clamp(34px,5.2vw,58px);line-height:1.35;font-weight:700}
+.lead{margin-top:22px;font-size:17px;opacity:.82;max-width:34em}
+.hero-cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+.hero-img{border-radius:calc(var(--radius) + 10px);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.18)}
+.hero-img img{width:100%;height:520px;object-fit:cover}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 64px}
+.stat{background:#fff;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:var(--radius);padding:22px}
+.stat b{font-family:var(--font);font-size:24px;display:block;line-height:1.4}
+.stat span{font-size:13.5px;opacity:.7}
+section.blk{padding:64px 0}
+section.blk.alt{background:var(--soft)}
+.sec-head{max-width:720px;margin-bottom:36px}
+.sec-head .eyebrow{margin-bottom:10px}
+h2{font-family:var(--font);font-size:clamp(26px,3.6vw,38px);line-height:1.45}
+.sec-head p{margin-top:12px;opacity:.8}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border-radius:var(--radius);padding:28px;border:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
+.card .num{font-family:var(--font);color:var(--acc);font-size:15px;letter-spacing:.2em;font-weight:700}
+.card h3{font-size:19px;margin:10px 0 8px}
+.card p{font-size:14.5px;opacity:.8}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.split img{border-radius:calc(var(--radius) + 8px);height:420px;width:100%;object-fit:cover}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
+.chip{border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);background:#fff;border-radius:999px;padding:8px 18px;font-size:14.5px;font-weight:700;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mi{background:#fff;border-radius:var(--radius);padding:22px 24px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
+.mi h3{font-size:17px}.mi p{font-size:13.5px;opacity:.72;margin-top:4px}
+.mi .pr{font-family:var(--font);font-weight:700;font-size:19px;white-space:nowrap;color:var(--acc)}
+.mi .add{margin-top:10px;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:14px}
+.panel{background:#fff;border-radius:calc(var(--radius) + 6px);padding:30px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:0 18px 44px rgba(0,0,0,.07)}
+.panel h3{font-size:20px;margin-bottom:6px}
+.panel .sub{font-size:13.5px;opacity:.7;margin-bottom:20px}
+label.fl{display:block;font-size:13.5px;font-weight:700;margin:16px 0 6px}
+input.in,select.in,textarea.in{width:100%;border:1.5px solid #ccd4df;border-radius:10px;padding:13px 15px;font-size:16px;background:#fff;color:#1c2430;font-family:inherit}
+.slots{display:flex;flex-wrap:wrap;gap:9px}
+.slot{border:1.5px solid #ccd4df;background:#fff;border-radius:999px;padding:9px 17px;font-size:15px;cursor:pointer;color:#1c2430}
+.slot.on{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:900;border-top:2px solid var(--ink);padding-top:16px;margin-top:20px}
+.done{background:#ecfdf3;border:1.5px solid #16a34a;border-radius:14px;padding:20px;margin-top:20px;color:#14532d}
+.err{color:#dc2626;font-size:14px;min-height:20px;margin-top:8px}
+.faq{border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:var(--radius);margin-bottom:12px;background:#fff;overflow:hidden}
+.faq button{width:100%;text-align:left;border:0;background:#fff;padding:19px 22px;font-size:16.5px;font-weight:700;cursor:pointer;color:var(--ink);display:flex;justify-content:space-between;gap:14px}
+.faq .a{display:none;padding:0 22px 20px;font-size:15px;opacity:.85}
+.faq.open .a{display:block}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:#fff;border-radius:var(--radius);padding:28px;border-top:4px solid var(--acc)}
+.step .n{font-family:var(--font);font-size:34px;color:var(--acc);line-height:1}
+.step h3{margin:12px 0 8px;font-size:18px}.step p{font-size:14.5px;opacity:.8}
+table.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;font-size:15px}
+.tbl th,.tbl td{padding:15px 18px;text-align:left;border-bottom:1px solid #e8ecf1}
+.tbl th{background:var(--soft);font-size:13px;letter-spacing:.06em}
+.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--soft);cursor:pointer;border:0;color:var(--ink)}
+.badge.ok{background:#dcfce7;color:#15803d}.badge.warn{background:#fef3c7;color:#b45309}.badge.bad{background:#fee2e2;color:#b91c1c}
+.search{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.search input{flex:1;min-width:220px}
+.bar{height:12px;background:#e8ecf1;border-radius:999px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:999px;transition:width .4s}
+.chatbox{background:#fff;border-radius:calc(var(--radius) + 6px);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);padding:24px}
+.msg{max-width:82%;padding:13px 17px;border-radius:16px;margin-bottom:13px;font-size:15px;line-height:1.7}
+.msg.me{margin-left:auto;background:var(--acc);color:#fff;border-bottom-right-radius:4px}
+.msg.ai{background:var(--soft);border-bottom-left-radius:4px}
+.chatrow{display:flex;gap:10px;margin-top:16px}.chatrow input{flex:1}
+.qbtns{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+footer.site{background:var(--ink);color:var(--bg);padding:56px 0 40px;margin-top:0}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+footer.site a{color:inherit;opacity:.85;text-decoration:none;display:block;margin-bottom:9px;font-size:14.5px}
+footer.site h4{font-size:13px;letter-spacing:.24em;margin-bottom:16px;opacity:.65}
+footer.site .note{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);font-size:12.5px;opacity:.65;line-height:1.9}
+.cta-band{background:var(--acc2);color:#fff;padding:64px 0;text-align:center}
+.cta-band h2{color:#fff}.cta-band p{opacity:.85;margin:14px auto 28px;max-width:36em}
+input[type=range]{width:100%;accent-color:var(--acc);height:36px}
+.sim-out{font-family:var(--font);font-size:30px;font-weight:700;color:var(--acc)}
+.check{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:var(--radius);padding:17px 20px;margin-bottom:12px;cursor:pointer;font-size:15.5px}
+.check input{width:21px;height:21px;margin-top:3px;accent-color:var(--acc);flex:none}
+.check.done span{text-decoration:line-through;opacity:.55}
+@media(max-width:820px){
+ .hero{padding:40px 0 36px}.hero-grid,.split{grid-template-columns:1fr;gap:30px}
+ .hero-img img{height:320px}.split img{height:280px}
+ .cards,.flow{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:40px}
+ .stat{padding:14px 12px}.stat b{font-size:16px}.stat span{font-size:11.5px}
+ .hbar{flex-wrap:wrap;gap:8px;padding:10px 0}
+ nav.main{margin-left:0;justify-content:flex-start;width:100%}
+ .logo{font-size:17px}
+ .menu-list{grid-template-columns:1fr}
+ footer.site .cols{grid-template-columns:1fr;gap:26px}
+ nav.main a{padding:7px 11px;font-size:13.5px}
+ .logo{font-size:18px}.panel{padding:22px}
+ section.blk{padding:44px 0}
+ .tbl th,.tbl td{padding:12px 12px;font-size:14px}
+}
+
+:root{--bg:#f7f5f0;--ink:#1a1d24;--acc:#c96f2e;--acc2:#1a1d24;--soft:#efe9dd;--font:'Shippori Mincho',serif;--radius:14px}
+.hero{padding:84px 0 60px;background:linear-gradient(180deg,#fff8ec,var(--bg))}
+.wgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.wcard{background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;border:1px solid #e7e0d2;transition:transform .2s,box-shadow .2s;display:block}
+.wcard:hover{transform:translateY(-4px);box-shadow:0 24px 48px rgba(0,0,0,.12)}
+.wcard img{width:100%;height:260px;object-fit:cover}
+.appthumb{height:260px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+.appthumb span{font-size:11px;letter-spacing:.32em;opacity:.8}
+.appthumb b{font-family:var(--font);font-size:30px;margin-top:8px}
+.wb{padding:24px 26px 26px}.tag{font-size:12px;font-weight:700;color:var(--acc);letter-spacing:.08em}
+.wb h3{font-size:21px;margin:8px 0 6px}.wb p{font-size:14.5px;opacity:.78}
+.meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:13.5px;font-weight:700}
+.meta .go{margin-left:auto;color:var(--acc)}
+@media(max-width:820px){.wgrid{grid-template-columns:1fr}.wcard img,.appthumb{height:210px}.hero{padding:52px 0 40px}}
+</style></head><body>
+<div class="samplebar">すべてサンプル制作です（架空名・サンプルデータ）</div>
+<header class="site"><div class="wrap hbar"><a class="logo" href="index.html">LUKE<small>WEB / APP / AI</small></a>
+<nav class="main"><a href="#works" class="on">制作サンプル</a><a href="#about">できること</a><a href="#price">参考価格</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">PORTFOLIO — 14 WORKS</div>
+<h1>現場の改善を、<br>触れる形で。</h1>
+<p class="lead">Webサイト・LP、業務アプリ、AI導入・業務自動化の制作サンプル14作品です。画像ではなく、実際にページ遷移・予約・検索・集計が動くデモとしてご覧いただけます。</p>
+<div class="hero-cta"><a class="btn acc" href="#works">作品を見る</a><a class="btn ghost" href="#about">できること</a></div>
+<div class="stats" style="margin:48px 0 0"><div class="stat"><b>14作品</b><span>Web 8業種＋業務アプリ 6種</span></div>
+<div class="stat"><b>全42画面</b><span>スマホ・PC両対応／実際に操作可能</span></div>
+<div class="stat"><b>1日104h→54h</b><span>現場運営での総労働時間削減実績</span></div></div></div></section>
+<section class="blk" id="works"><div class="wrap"><div class="sec-head"><div class="eyebrow">WORKS</div><h2>制作サンプル</h2>
+<p>業種・カテゴリで絞り込めます。各作品は3画面構成で、予約フォーム・カート・検索・状態変更などが実際に動きます。</p></div>
+<div class="search"><input class="in" id="wsearch" placeholder="業種・作品名で検索（例：サロン、EC、勤怠）"></div>
+<div class="chips"><button class="chip on" data-filter="all">すべて</button><button class="chip" data-filter="web">Webサイト・LP</button><button class="chip" data-filter="app">業務アプリ</button></div>
+<div class="wgrid"><a class="wcard" data-cat="web" data-search="美容サロン LUMIÈRE" href="01-beauty-salon/01-hp-top.html">
+<img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1400&q=80" alt="LUMIÈRE"><div class="wb"><span class="tag">Webサイト・LP｜美容サロン</span>
+<h3>LUMIÈRE</h3><p>骨格と髪質を見極めたカットと、ダメージを抑えるカラーで、朝の支度が少し楽になる髪へ。完全予約制・貸切サロンです。</p><div class="meta"><span>参考価格 ¥80,000〜</span><span>制作期間 2週間</span><span class="go">デモを開く →</span></div></div></a><a class="wcard" data-cat="web" data-search="EC・物販（Shopify） HINOKI &amp; CO." href="02-ec-shopify/01-store-top.html">
+<img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1400&q=80" alt="HINOKI &amp; CO."><div class="wb"><span class="tag">Webサイト・LP｜EC・物販（Shopify）</span>
+<h3>HINOKI &amp; CO.</h3><p>無香料・アルコールフリー。肌に必要なものだけを、続けやすい価格でお届けします。</p><div class="meta"><span>参考価格 ¥50,000〜</span><span>制作期間 2週間</span><span class="go">デモを開く →</span></div></div></a><a class="wcard" data-cat="web" data-search="美容クリニック ルミナ美容クリニック" href="03-beauty-clinic/01-lp-top.html">
+<img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=80" alt="ルミナ美容クリニック"><div class="wb"><span class="tag">Webサイト・LP｜美容クリニック</span>
+<h3>ルミナ美容クリニック</h3><p>医師が診察から施術まで担当。追加料金なし。カウンセリング当日の契約を迫ることはありません。</p><div class="meta"><span>参考価格 ¥80,000〜</span><span>制作期間 2週間</span><span class="go">デモを開く →</span></div></div></a><a class="wcard" data-cat="web" data-search="建設・現場 株式会社アオバ建設" href="04-construction/01-recruit-lp.html">
+<img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=80" alt="株式会社アオバ建設"><div class="wb"><span class="tag">Webサイト・LP｜建設・現場</span>
+<h3>株式会社アオバ建設</h3><p>未経験から施工管理へ。資格取得支援と週休2日で、長く働ける現場をつくります。2027年度 新卒・中途採用。</p><div class="meta"><span>参考価格 ¥100,000〜</span><span>制作期間 3週間</span><span class="go">デモを開く →</span></div></div></a><a class="wcard" data-cat="web" data-search="教育・講座 まなびラボ" href="05-education/01-lp-top.html">
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80" alt="まなびラボ"><div class="wb"><span class="tag">Webサイト・LP｜教育・講座</span>
+<h3>まなびラボ</h3><p>小3〜中3、オンライン＋通塾。少人数クラスとAI演習で、つまずいた所をその日のうちに解消します。</p><div class="meta"><span>参考価格 ¥50,000〜</span><span>制作期間 2週間</span><span class="go">デモを開く →</span></div></div></a><a class="wcard" data-cat="web" data-search="飲食・カフェ cafe こもれび" href="06-cafe/01-hp-top.html">
+<img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1400&q=80" alt="cafe こもれび"><div class="wb"><span class="tag">Webサイト・LP｜飲食・カフェ</span>
+<h3>cafe こもれび</h3><p>自家焙煎のコーヒーと、毎朝焼くスコーン。本を読む人も、ぼんやりする人も、どうぞ。</p><div class="meta"><span>参考価格 ¥50,000〜</span><span>制作期間 2週間</span><span class="go">デモを開く →</span></div></div></a><a class="wcard" data-cat="web" data-search="士業・専門職 あおぞら税理士事務所" href="07-professional/01-hp-top.html">
+<img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1400&q=80" alt="あおぞら税理士事務所"><div class="wb"><span class="tag">Webサイト・LP｜士業・専門職</span>
+<h3>あおぞら税理士事務所</h3><p>創業支援から月次決算、相続・事業承継まで。税理士が直接対応し、専門用語を使わずに説明します。</p><div class="meta"><span>参考価格 ¥80,000〜</span><span>制作期間 2週間</span><span class="go">デモを開く →</span></div></div></a><a class="wcard" data-cat="web" data-search="業務自動化・AI SampleWorks" href="08-automation-ai/01-dashboard.html">
+<img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80" alt="SampleWorks"><div class="wb"><span class="tag">Webサイト・LP｜業務自動化・AI</span>
+<h3>SampleWorks</h3><p>請求書発行・勤怠集計・問い合わせ対応を自動化。人は最終確認だけに集中できます。（架空企業での試算サンプル）</p><div class="meta"><span>参考価格 ¥30,000〜</span><span>制作期間 1週間〜</span><span class="go">デモを開く →</span></div></div></a><a class="wcard app" data-cat="app" data-search="建設・現場 現場台帳アプリ" href="01-genba-ledger/01-phone-report.html">
+<div class="appthumb" style="background:linear-gradient(135deg,#14202e,#e8a33d)"><span>GENBA LEDGER</span><b>現場台帳アプリ</b></div>
+<div class="wb"><span class="tag">業務アプリ｜建設・現場</span><h3>現場台帳アプリ</h3><p>紙の日報とLINE写真を、現場からそのまま台帳へ。日報は3タップで提出できます。</p>
+<div class="meta"><span>参考価格 ¥300,000〜</span><span>制作期間 4週間〜</span><span class="go">デモを開く →</span></div></div></a><a class="wcard app" data-cat="app" data-search="美容サロン 予約・顧客台帳アプリ" href="02-salon-booking/01-phone-booking.html">
+<div class="appthumb" style="background:linear-gradient(135deg,#3a332a,#b49b6d)"><span>SALON LEDGER</span><b>予約・顧客台帳アプリ</b></div>
+<div class="wb"><span class="tag">業務アプリ｜美容サロン</span><h3>予約・顧客台帳アプリ</h3><p>サロン・店舗向け。予約カレンダーと顧客カルテがつながり、ダブルブッキングを防ぎます。</p>
+<div class="meta"><span>参考価格 ¥300,000〜</span><span>制作期間 4週間〜</span><span class="go">デモを開く →</span></div></div></a><a class="wcard app" data-cat="app" data-search="店舗・現場全般 勤怠・シフト管理アプリ" href="03-attendance-shift/01-attendance.html">
+<div class="appthumb" style="background:linear-gradient(135deg,#16233f,#2b5ea7)"><span>WORKFORCE APP</span><b>勤怠・シフト管理アプリ</b></div>
+<div class="wb"><span class="tag">業務アプリ｜店舗・現場全般</span><h3>勤怠・シフト管理アプリ</h3><p>打刻・差異チェック・集計までを仕組み化。現場では総労働時間1日104時間→54時間の削減実績を土台にしています。</p>
+<div class="meta"><span>参考価格 ¥300,000〜</span><span>制作期間 4週間〜</span><span class="go">デモを開く →</span></div></div></a><a class="wcard app" data-cat="app" data-search="全業種 AI業務アシスタント" href="04-ai-assistant/01-chat.html">
+<div class="appthumb" style="background:linear-gradient(135deg,#16233f,#2563eb)"><span>AI ASSISTANT APP</span><b>AI業務アシスタント</b></div>
+<div class="wb"><span class="tag">業務アプリ｜全業種</span><h3>AI業務アシスタント</h3><p>分類・要約・下書き作成をチャット形式で依頼。最終確認は人が行う設計です。</p>
+<div class="meta"><span>参考価格 ¥300,000〜</span><span>制作期間 4週間〜</span><span class="go">デモを開く →</span></div></div></a><a class="wcard app" data-cat="app" data-search="EC・物販 在庫・受注管理アプリ" href="05-inventory-orders/01-orders.html">
+<div class="appthumb" style="background:linear-gradient(135deg,#20241f,#5b7553)"><span>EC BACKYARD APP</span><b>在庫・受注管理アプリ</b></div>
+<div class="wb"><span class="tag">業務アプリ｜EC・物販</span><h3>在庫・受注管理アプリ</h3><p>EC・小売向け。注文対応と在庫確認の往復をなくし、欠品前にアラートします。</p>
+<div class="meta"><span>参考価格 ¥300,000〜</span><span>制作期間 4週間〜</span><span class="go">デモを開く →</span></div></div></a><a class="wcard app" data-cat="app" data-search="家庭・個人向け 家庭支援アプリ" href="06-home-support/01-phone-home.html">
+<div class="appthumb" style="background:linear-gradient(135deg,#2b2b3a,#f08c2e)"><span>HOME SUPPORT</span><b>家庭支援アプリ</b></div>
+<div class="wb"><span class="tag">業務アプリ｜家庭・個人向け</span><h3>家庭支援アプリ</h3><p>家庭の「やること」とお金の流れを、ひとつのアプリに。LUKEの第一号プロダクトとして開発中です。</p>
+<div class="meta"><span>参考価格 ¥200,000〜</span><span>制作期間 3週間〜</span><span class="go">デモを開く →</span></div></div></a></div></div></section>
+<section class="blk alt" id="about"><div class="wrap"><div class="sec-head"><div class="eyebrow">SERVICES</div><h2>できること</h2></div>
+<div class="cards">
+<div class="card"><div class="num">01</div><h3>Webサイト・LP制作</h3><p>集客LP、店舗HP、EC構築、LINE公式連携まで。予約・申込導線の設計を含めて制作します。</p></div>
+<div class="card"><div class="num">02</div><h3>業務アプリ開発</h3><p>現場台帳、予約・顧客台帳、勤怠・シフト、在庫・受注管理など、現場の実務に合わせたアプリを開発します。</p></div>
+<div class="card"><div class="num">03</div><h3>AI導入・業務自動化</h3><p>問い合わせ対応、集計・レポート、文章作成の自動化。既存ツールにAIを組み込みます。</p></div></div></div></section>
+<section class="blk" id="price"><div class="wrap"><div class="sec-head"><div class="eyebrow">PRICE</div><h2>参考価格</h2>
+<p>内容により変動します。まずは業務・目的の棚卸しからご相談ください。</p></div>
+<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>種別</th><th>参考価格</th><th>制作期間目安</th></tr></thead><tbody>
+<tr><td><b>LP・店舗HP</b></td><td>¥50,000〜</td><td>2週間</td></tr>
+<tr><td><b>EC構築（Shopify）</b></td><td>¥50,000〜</td><td>2週間</td></tr>
+<tr><td><b>AI導入・業務自動化</b></td><td>¥30,000〜</td><td>1週間〜</td></tr>
+<tr><td><b>業務アプリ開発</b></td><td>¥200,000〜</td><td>3〜4週間〜</td></tr>
+</tbody></table></div></div></section>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><div class="logo" style="color:inherit">LUKE<small>WEB / APP / AI</small></div>
+<p style="margin-top:16px;font-size:14px;opacity:.8;max-width:26em">業務アプリ・Webサイトの制作と、AI導入・業務自動化。現場の改善を実装まで担います。</p></div>
+<div><h4>MENU</h4><a href="#works">制作サンプル</a><a href="#about">できること</a><a href="#price">参考価格</a></div>
+<div><h4>WORKS</h4><a href="01-beauty-salon/01-hp-top.html">美容サロンHP</a><a href="01-genba-ledger/01-phone-report.html">現場台帳アプリ</a><a href="08-automation-ai/01-dashboard.html">業務自動化・AI</a></div></div>
+<p class="note">※本ページの作品はすべてLUKEの制作サンプルです。店舗名・企業名・数値・価格は架空／サンプル表示で、実在の企業・店舗ではありません。フォーム送信・保存は行われません。<br>© LUKE — 制作サンプル一覧</p></div></footer>
 <script>
-(function(){
- var f="all",q="";
- function apply(){
-   var n=0;
-   document.querySelectorAll(".card").forEach(function(c){
-     var ok=(f==="all"||c.dataset.cat===f)&&(!q||c.textContent.indexOf(q)>=0);
-     c.style.display=ok?"":"none";if(ok)n++;
-   });
-   document.getElementById("dmCount").textContent=n+"作品を表示中";
- }
- document.querySelectorAll(".dmf").forEach(function(b){
-   b.addEventListener("click",function(){
-     f=b.dataset.f;
-     document.querySelectorAll(".dmf").forEach(function(x){x.style.background="#fff";x.style.color="#222";x.style.borderColor="#bbb"});
-     b.style.background="#222";b.style.color="#fff";b.style.borderColor="#222";
-     apply();
-   });
- });
- document.getElementById("dmSearch").addEventListener("input",function(e){q=e.target.value.trim();apply()});
- apply();
-})();
-</script>
-<!--/demo-interactive--><div class='grid'><a class='card' data-cat='web' href='01-beauty-salon/01-hp-top.html'><img src='https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80'><div class='b'><span>Webサイト・LP｜美容サロン</span><h2>HP・メニュー・LINE予約</h2><p>予約導線の設計</p><p class='f'>HPトップ／料金メニュー／LINE予約導線</p><p class='p'>参考価格 ¥80,000〜／制作期間目安 2週間</p></div></a><a class='card' data-cat='web' href='02-ec-shopify/01-store-top.html'><img src='https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80'><div class='b'><span>Webサイト・LP｜EC・物販（Shopify）</span><h2>ストア構築・商品ページ・注文自動化</h2><p>購入率と運用の両立</p><p class='f'>ストアトップ／商品ページ／注文・在庫自動化</p><p class='p'>参考価格 ¥50,000〜／制作期間目安 2週間</p></div></a><a class='card' data-cat='web' href='03-beauty-clinic/01-lp-top.html'><img src='https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=80'><div class='b'><span>Webサイト・LP｜美容クリニック</span><h2>LP・料金表・FAQ予約</h2><p>不安解消から予約まで</p><p class='f'>LPトップ／メニュー料金／FAQ・予約</p><p class='p'>参考価格 ¥80,000〜／制作期間目安 2週間</p></div></a><a class='card' data-cat='web' href='04-construction/01-recruit-lp.html'><img src='https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80'><div class='b'><span>Webサイト・LP｜建設・現場</span><h2>採用LP・現場ダッシュボード・スマホアプリ</h2><p>採用と現場管理</p><p class='f'>採用LP／進捗ダッシュボード／スマホ日報</p><p class='p'>参考価格 ¥100,000〜／制作期間目安 3週間</p></div></a><a class='card' data-cat='web' href='05-education/01-lp-top.html'><img src='https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80'><div class='b'><span>Webサイト・LP｜教育・講座</span><h2>LP・カリキュラム・LINEステップ配信</h2><p>申込導線の設計</p><p class='f'>LPトップ／カリキュラム／LINEステップ</p><p class='p'>参考価格 ¥50,000〜／制作期間目安 2週間</p></div></a><a class='card' data-cat='web' href='06-cafe/01-hp-top.html'><img src='https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80'><div class='b'><span>Webサイト・LP｜飲食・カフェ</span><h2>HP・メニューボード・LINE公式</h2><p>来店とリピート</p><p class='f'>HPトップ／メニュー／アクセス・LINE</p><p class='p'>参考価格 ¥50,000〜／制作期間目安 2週間</p></div></a><a class='card' data-cat='web' href='07-professional/01-hp-top.html'><img src='https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80'><div class='b'><span>Webサイト・LP｜士業・専門職</span><h2>HP・相談LP・料金と申込フォーム</h2><p>信頼感と相談申込</p><p class='f'>HPトップ／相談LP／料金・フォーム</p><p class='p'>参考価格 ¥80,000〜／制作期間目安 2週間</p></div></a><a class='card' data-cat='web' href='08-automation-ai/01-dashboard.html'><img src='https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80'><div class='b'><span>Webサイト・LP｜業務自動化・AI</span><h2>ダッシュボード・AIアシスタント・Before/After</h2><p>工数削減の可視化</p><p class='f'>ダッシュボード／AIチャット／自動化Before-After</p><p class='p'>参考価格 ¥30,000〜／制作期間目安 1週間〜</p></div></a><a class='card' data-cat='app' href='01-genba-ledger/01-phone-report.html'><img src='https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80'><div class='b'><span>業務アプリ｜建設・現場</span><h2>現場台帳アプリ</h2><p>日報・写真報告のデジタル化</p><p class='f'>スマホ日報／進捗ダッシュボード／機能一覧</p><p class='p'>参考価格 ¥300,000〜／制作期間目安 4週間〜</p></div></a><a class='card' data-cat='app' href='02-salon-booking/01-phone-booking.html'><img src='https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80'><div class='b'><span>業務アプリ｜美容サロン</span><h2>予約・顧客台帳アプリ</h2><p>予約と売上の一元管理</p><p class='f'>スマホ予約／売上管理／機能一覧</p><p class='p'>参考価格 ¥300,000〜／制作期間目安 4週間〜</p></div></a><a class='card' data-cat='app' href='03-attendance-shift/01-attendance.html'><img src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80'><div class='b'><span>業務アプリ｜店舗・現場全般</span><h2>勤怠・シフト管理アプリ</h2><p>勤怠確認の省力化</p><p class='f'>勤怠打刻／シフト表／機能一覧</p><p class='p'>参考価格 ¥300,000〜／制作期間目安 4週間〜</p></div></a><a class='card' data-cat='app' href='04-ai-assistant/01-chat.html'><img src='https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80'><div class='b'><span>業務アプリ｜全業種</span><h2>AI業務アシスタント</h2><p>問い合わせ・文書作成の自動化</p><p class='f'>AIチャット／管理ダッシュボード／機能一覧</p><p class='p'>参考価格 ¥300,000〜／制作期間目安 4週間〜</p></div></a><a class='card' data-cat='app' href='05-inventory-orders/01-orders.html'><img src='https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80'><div class='b'><span>業務アプリ｜EC・物販</span><h2>在庫・受注管理アプリ</h2><p>欠品と受注漏れの防止</p><p class='f'>受注一覧／在庫アラート／機能一覧</p><p class='p'>参考価格 ¥300,000〜／制作期間目安 4週間〜</p></div></a><a class='card' data-cat='app' href='06-home-support/01-phone-home.html'><img src='https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80'><div class='b'><span>業務アプリ｜家庭・個人向け</span><h2>家庭支援アプリ</h2><p>家事・食事計画の支援</p><p class='f'>ホーム画面／献立計画／機能一覧</p><p class='p'>参考価格 ¥200,000〜／制作期間目安 3週間〜</p></div></a></div></body></html>
+function yen(n){return '¥'+Number(n).toLocaleString('ja-JP')}
+document.querySelectorAll('[data-filter]').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('[data-filter]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ var c=b.dataset.filter;document.querySelectorAll('[data-cat]').forEach(function(el){el.style.display=(c==='all'||el.dataset.cat===c)?'':'none'})}});
+document.querySelectorAll('.faq button').forEach(function(b){b.onclick=function(){b.parentElement.classList.toggle('open')}});
+document.querySelectorAll('[data-slot]').forEach(function(b){b.onclick=function(){
+ var g=b.closest('.slots');g.querySelectorAll('.slot').forEach(function(x){x.classList.remove('on')});b.classList.add('on');g.dataset.val=b.textContent}});
+var cart={};
+document.querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){
+ var n=b.dataset.add,p=+b.dataset.price;cart[n]=(cart[n]||0)+1;b.textContent='追加済み ×'+cart[n];
+ var t=0,lines='';Object.keys(cart).forEach(function(k){var pr=+document.querySelector('[data-add="'+k+'"]').dataset.price;t+=pr*cart[k];lines+='<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #ddd"><span>'+k+' ×'+cart[k]+'</span><b>'+yen(pr*cart[k])+'</b></div>'});
+ var box=document.getElementById('cartbox');if(box){box.innerHTML=lines||'<p>まだ商品が選ばれていません。</p>';document.getElementById('carttotal').textContent=yen(t);
+ var ship=document.getElementById('shipnote');if(ship)ship.textContent=t>=5000?'送料無料が適用されています。':'あと'+yen(5000-t)+'で送料無料になります。'}}});
+function submitForm(id){var f=document.getElementById(id);if(!f)return;
+ var req=f.querySelectorAll('[required]'),ok=true;req.forEach(function(i){if(!i.value.trim())ok=false});
+ var slot=f.querySelector('.slots');if(slot&&!slot.dataset.val)ok=false;
+ var err=f.querySelector('.err'),done=f.querySelector('.done');
+ if(!ok){err.textContent='未入力の項目があります。メニュー・日時・お名前をご確認ください。';done.style.display='none';return}
+ err.textContent='';done.style.display='block';done.scrollIntoView({behavior:'smooth',block:'center'})}
+document.querySelectorAll('[data-status]').forEach(function(b){b.onclick=function(){
+ var seq=['発送待ち','発送済み','入金確認中','予約中','来店済','承認済','確認中','要確認','順調','未完了','完了','稼働中'];
+ var i=seq.indexOf(b.textContent.trim());b.textContent=seq[(i+1)%seq.length];countBadges()}});
+function countBadges(){var el=document.getElementById('badgecount');if(!el)return;
+ var n=0;document.querySelectorAll('[data-status]').forEach(function(b){if(['発送待ち','要確認','確認中','未完了'].includes(b.textContent.trim()))n++});
+ el.textContent=n}
+var srch=document.getElementById('tblsearch');
+if(srch)srch.oninput=function(){var q=srch.value;document.querySelectorAll('#tblbody tr').forEach(function(r){r.style.display=r.textContent.includes(q)?'':'none'})};
+document.querySelectorAll('.check input').forEach(function(c){c.onchange=function(){c.closest('.check').classList.toggle('done',c.checked);prog()}});
+function prog(){var all=document.querySelectorAll('.check input'),d=0;all.forEach(function(c){if(c.checked)d++});
+ var bar=document.getElementById('progbar'),tx=document.getElementById('progtx');
+ if(bar){bar.style.width=(all.length?Math.round(d/all.length*100):0)+'%';tx.textContent=d+' / '+all.length+' 完了（'+(all.length?Math.round(d/all.length*100):0)+'%）'}}
+var sim=document.getElementById('simrange');
+if(sim){var upd=function(){var h=+sim.value;document.getElementById('simh').textContent=h+'時間';
+ document.getElementById('simout').textContent='月 '+Math.round(h*0.9)+'時間';document.getElementById('simyen').textContent=yen(Math.round(h*0.9)*2500)};
+ sim.oninput=upd;upd()}
+function aiReply(q){var box=document.getElementById('chatlog');if(!box)return;
+ box.innerHTML+='<div class="msg me">'+q+'</div>';
+ var a='承知しました。サンプルデータで確認したところ、対象は14件です。うち2件が遅延見込みのため、担当者への確認メッセージの下書きを作成しました。';
+ if(q.includes('分類'))a='分類が完了しました（全248件）。1. 配送状況の確認 86件（35%） 2. 返品・交換 54件（22%） 3. 商品の使い方 41件（17%）。配送関連は先月比+18%です。FAQへの追加を提案します。';
+ if(q.includes('FAQ')||q.includes('下書き'))a='FAQの下書きを作成しました。「配送状況は注文番号から追跡できます」など3件です。確認してから公開できます。';
+ if(q.includes('冷蔵庫')||q.includes('献立'))a='鶏むね肉・卵・キャベツなら「鶏とキャベツの卵とじ」がおすすめです。買い物リストに不足分を追加しました。';
+ setTimeout(function(){box.innerHTML+='<div class="msg ai">'+a+'</div>';box.lastChild.scrollIntoView({behavior:'smooth',block:'nearest'})},350)}
+document.querySelectorAll('[data-ask]').forEach(function(b){b.onclick=function(){aiReply(b.dataset.ask)}});
+var cf=document.getElementById('chatform');
+if(cf)cf.onsubmit=function(e){e.preventDefault();var i=document.getElementById('chatinput');if(i.value.trim()){aiReply(i.value.trim());i.value=''}};
+document.querySelectorAll('[data-shift]').forEach(function(b){b.onclick=function(){
+ var seq=['早','遅','休'];var i=seq.indexOf(b.textContent.trim());b.textContent=seq[(i+1)%3];shiftCheck()}});
+function shiftCheck(){var el=document.getElementById('shiftwarn');if(!el)return;
+ var sat=document.querySelectorAll('[data-sat]'),n=0;sat.forEach(function(b){if(b.textContent.trim()!=='休')n++});
+ el.textContent=n>=8?'土曜の配置は必要人数（8名）を満たしています。':'土曜は必要人数に対して'+(8-n)+'名不足しています（必要 8名／配置 '+n+'名）。タップでシフトを変更できます。'}
+countBadges();prog();shiftCheck();
+
+var ws=document.getElementById('wsearch');
+ws.oninput=function(){var q=ws.value;document.querySelectorAll('.wcard').forEach(function(c){c.style.display=c.dataset.search.includes(q)?'':'none'})};
+</script></body></html>
