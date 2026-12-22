@@ -1,300 +1,132 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LUKE 制作サンプル一覧｜Webサイト・業務アプリ・AI導入</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600;800&display=swap" rel="stylesheet"><style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Zen Kaku Gothic New','Noto Sans CJK JP',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-.samplebar{background:var(--ink);color:#fff;font-size:12.5px;text-align:center;padding:7px 14px;letter-spacing:.06em}
-.samplebar a{color:#ffd98a;font-weight:700}
-header.site{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
-.hbar{display:flex;align-items:center;gap:18px;padding:14px 0}
-.logo{font-family:var(--font);font-size:21px;white-space:nowrap;flex:none;font-weight:700;letter-spacing:.08em;text-decoration:none;line-height:1.25}
-.logo small{display:block;font-size:9.5px;letter-spacing:.34em;color:var(--acc);font-family:'Zen Kaku Gothic New',sans-serif}
-nav.main{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-nav.main a{text-decoration:none;font-size:14.5px;font-weight:700;padding:8px 14px;border-radius:999px}
-nav.main a.on{background:var(--ink);color:var(--bg)}
-nav.main a:hover{background:var(--soft)}
-.btn{display:inline-block;background:var(--acc2);color:#fff;text-decoration:none;font-weight:700;padding:15px 32px;border-radius:var(--radius);border:0;font-size:16px;cursor:pointer}
-.btn.acc{background:var(--acc);color:#fff}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-.hero{padding:64px 0 56px}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.eyebrow{font-size:12px;letter-spacing:.34em;color:var(--acc);font-weight:700;margin-bottom:18px}
-h1{font-family:var(--font);font-size:clamp(34px,5.2vw,58px);line-height:1.35;font-weight:700}
-.lead{margin-top:22px;font-size:17px;opacity:.82;max-width:34em}
-.hero-cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
-.hero-img{border-radius:calc(var(--radius) + 10px);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.18)}
-.hero-img img{width:100%;height:520px;object-fit:cover}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 64px}
-.stat{background:#fff;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:var(--radius);padding:22px}
-.stat b{font-family:var(--font);font-size:24px;display:block;line-height:1.4}
-.stat span{font-size:13.5px;opacity:.7}
-section.blk{padding:64px 0}
-section.blk.alt{background:var(--soft)}
-.sec-head{max-width:720px;margin-bottom:36px}
-.sec-head .eyebrow{margin-bottom:10px}
-h2{font-family:var(--font);font-size:clamp(26px,3.6vw,38px);line-height:1.45}
-.sec-head p{margin-top:12px;opacity:.8}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:#fff;border-radius:var(--radius);padding:28px;border:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
-.card .num{font-family:var(--font);color:var(--acc);font-size:15px;letter-spacing:.2em;font-weight:700}
-.card h3{font-size:19px;margin:10px 0 8px}
-.card p{font-size:14.5px;opacity:.8}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
-.split img{border-radius:calc(var(--radius) + 8px);height:420px;width:100%;object-fit:cover}
-.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
-.chip{border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);background:#fff;border-radius:999px;padding:8px 18px;font-size:14.5px;font-weight:700;cursor:pointer;color:var(--ink)}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.mi{background:#fff;border-radius:var(--radius);padding:22px 24px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
-.mi h3{font-size:17px}.mi p{font-size:13.5px;opacity:.72;margin-top:4px}
-.mi .pr{font-family:var(--font);font-weight:700;font-size:19px;white-space:nowrap;color:var(--acc)}
-.mi .add{margin-top:10px;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:14px}
-.panel{background:#fff;border-radius:calc(var(--radius) + 6px);padding:30px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:0 18px 44px rgba(0,0,0,.07)}
-.panel h3{font-size:20px;margin-bottom:6px}
-.panel .sub{font-size:13.5px;opacity:.7;margin-bottom:20px}
-label.fl{display:block;font-size:13.5px;font-weight:700;margin:16px 0 6px}
-input.in,select.in,textarea.in{width:100%;border:1.5px solid #ccd4df;border-radius:10px;padding:13px 15px;font-size:16px;background:#fff;color:#1c2430;font-family:inherit}
-.slots{display:flex;flex-wrap:wrap;gap:9px}
-.slot{border:1.5px solid #ccd4df;background:#fff;border-radius:999px;padding:9px 17px;font-size:15px;cursor:pointer;color:#1c2430}
-.slot.on{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
-.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
-.total{display:flex;justify-content:space-between;font-size:20px;font-weight:900;border-top:2px solid var(--ink);padding-top:16px;margin-top:20px}
-.done{background:#ecfdf3;border:1.5px solid #16a34a;border-radius:14px;padding:20px;margin-top:20px;color:#14532d}
-.err{color:#dc2626;font-size:14px;min-height:20px;margin-top:8px}
-.faq{border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:var(--radius);margin-bottom:12px;background:#fff;overflow:hidden}
-.faq button{width:100%;text-align:left;border:0;background:#fff;padding:19px 22px;font-size:16.5px;font-weight:700;cursor:pointer;color:var(--ink);display:flex;justify-content:space-between;gap:14px}
-.faq .a{display:none;padding:0 22px 20px;font-size:15px;opacity:.85}
-.faq.open .a{display:block}
-.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.step{background:#fff;border-radius:var(--radius);padding:28px;border-top:4px solid var(--acc)}
-.step .n{font-family:var(--font);font-size:34px;color:var(--acc);line-height:1}
-.step h3{margin:12px 0 8px;font-size:18px}.step p{font-size:14.5px;opacity:.8}
-table.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;font-size:15px}
-.tbl th,.tbl td{padding:15px 18px;text-align:left;border-bottom:1px solid #e8ecf1}
-.tbl th{background:var(--soft);font-size:13px;letter-spacing:.06em}
-.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--soft);cursor:pointer;border:0;color:var(--ink)}
-.badge.ok{background:#dcfce7;color:#15803d}.badge.warn{background:#fef3c7;color:#b45309}.badge.bad{background:#fee2e2;color:#b91c1c}
-.search{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.search input{flex:1;min-width:220px}
-.bar{height:12px;background:#e8ecf1;border-radius:999px;overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;background:var(--acc);border-radius:999px;transition:width .4s}
-.chatbox{background:#fff;border-radius:calc(var(--radius) + 6px);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);padding:24px}
-.msg{max-width:82%;padding:13px 17px;border-radius:16px;margin-bottom:13px;font-size:15px;line-height:1.7}
-.msg.me{margin-left:auto;background:var(--acc);color:#fff;border-bottom-right-radius:4px}
-.msg.ai{background:var(--soft);border-bottom-left-radius:4px}
-.chatrow{display:flex;gap:10px;margin-top:16px}.chatrow input{flex:1}
-.qbtns{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-footer.site{background:var(--ink);color:var(--bg);padding:56px 0 40px;margin-top:0}
-footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
-footer.site a{color:inherit;opacity:.85;text-decoration:none;display:block;margin-bottom:9px;font-size:14.5px}
-footer.site h4{font-size:13px;letter-spacing:.24em;margin-bottom:16px;opacity:.65}
-footer.site .note{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);font-size:12.5px;opacity:.65;line-height:1.9}
-.cta-band{background:var(--acc2);color:#fff;padding:64px 0;text-align:center}
-.cta-band h2{color:#fff}.cta-band p{opacity:.85;margin:14px auto 28px;max-width:36em}
-input[type=range]{width:100%;accent-color:var(--acc);height:36px}
-.sim-out{font-family:var(--font);font-size:30px;font-weight:700;color:var(--acc)}
-.check{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:var(--radius);padding:17px 20px;margin-bottom:12px;cursor:pointer;font-size:15.5px}
-.check input{width:21px;height:21px;margin-top:3px;accent-color:var(--acc);flex:none}
-.check.done span{text-decoration:line-through;opacity:.55}
-@media(max-width:820px){
- .hero{padding:40px 0 36px}.hero-grid,.split{grid-template-columns:1fr;gap:30px}
- .hero-img img{height:320px}.split img{height:280px}
- .cards,.flow{grid-template-columns:1fr}
- .stats{grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:40px}
- .stat{padding:14px 12px}.stat b{font-size:16px}.stat span{font-size:11.5px}
- .hbar{flex-wrap:wrap;gap:8px;padding:10px 0}
- nav.main{margin-left:0;justify-content:flex-start;width:100%}
- .logo{font-size:17px}
- .menu-list{grid-template-columns:1fr}
- footer.site .cols{grid-template-columns:1fr;gap:26px}
- nav.main a{padding:7px 11px;font-size:13.5px}
- .logo{font-size:18px}.panel{padding:22px}
- section.blk{padding:44px 0}
- .tbl th,.tbl td{padding:12px 12px;font-size:14px}
-}
-
-/* ===== v3 premium layer ===== */
-::selection{background:var(--acc);color:#fff}
-body{letter-spacing:.01em}
-.wrap{max-width:1240px;padding:0 28px}
-.samplebar{background:#111;color:#ddd;font-size:11.5px;letter-spacing:.14em;padding:8px 14px}
-header.site{background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
-.hbar{padding:18px 0}
-.logo{font-size:24px;letter-spacing:.14em}
-.logo small{font-family:Inter,sans-serif;font-size:9px;letter-spacing:.42em}
-nav.main a{font-size:13.5px;letter-spacing:.08em;padding:9px 16px;border:1px solid transparent}
-nav.main a:hover{border-color:color-mix(in srgb,var(--ink) 25%,transparent);background:transparent}
-.btn{padding:17px 38px;letter-spacing:.1em;font-size:15px;transition:.25s;border-radius:999px}
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.18)}
-.eyebrow{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.44em}
-.eyebrow:before{content:"";display:inline-block;width:34px;height:1px;background:var(--acc);vertical-align:middle;margin-right:14px}
-h1{font-size:clamp(40px,6.4vw,76px);line-height:1.28;letter-spacing:.02em;font-weight:600}
-h2{font-size:clamp(30px,4.2vw,46px);line-height:1.4;font-weight:600}
-.lead{font-size:17.5px;line-height:2;opacity:.78}
-.hero{padding:0 0 0}
-.hero-grid{grid-template-columns:1.02fr .98fr;gap:0;align-items:stretch;min-height:640px}
-.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:84px 64px 84px 0}
-.hero-img{border-radius:0;box-shadow:none;position:relative;overflow:hidden}
-.hero-img img{height:100%;min-height:640px;transform:scale(1.02);transition:transform 6s ease}
-.hero:hover .hero-img img{transform:scale(1.08)}
-.hero-img:after{content:attr(data-cap);position:absolute;left:22px;bottom:20px;color:#fff;font-family:Inter,sans-serif;font-size:11px;letter-spacing:.34em;text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.hero-stats{border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent);margin:0 0 0}
-.stats{gap:0;margin:0}
-.stat{background:transparent;border:0;border-left:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:0;padding:30px 28px}
-.stat:first-child{border-left:0;padding-left:0}
-.stat b{font-size:27px;font-weight:600}
-.stat span{font-size:13px;letter-spacing:.04em}
-section.blk{padding:104px 0}
-.sec-head{margin-bottom:52px}
-.cards{gap:0;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
-.card{background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:0;padding:36px 30px 36px 0}
-.card+.card{padding-left:30px;border-left:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
-.card .num{font-family:'Cormorant Garamond',serif;font-size:34px;font-style:italic;letter-spacing:0}
-.card h3{font-size:21px;margin:14px 0 10px}
-.card p{font-size:15px;line-height:1.95}
-.split{gap:64px}
-.split img{border-radius:2px;height:520px}
-.chip{border-radius:999px;padding:10px 22px;letter-spacing:.06em;background:transparent}
-.menu-list{gap:0;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
-.mi{background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 13%,transparent);border-radius:0;padding:28px 6px}
-.mi h3{font-size:19px}
-.mi .pr{font-family:'Cormorant Garamond',serif;font-size:27px}
-.panel{border-radius:4px;box-shadow:0 30px 70px rgba(0,0,0,.09);padding:40px}
-.flow{gap:0;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
-.step{background:transparent;border:0;border-top:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:0;padding:34px 28px 34px 0}
-.step+.step{padding-left:28px;border-left:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
-.step .n{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:44px}
-.faq{border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:0;background:transparent;margin:0}
-.faq button{background:transparent;padding:26px 4px;font-size:17px}
-.faq .a{padding:0 4px 28px;line-height:2}
-.cta-band{padding:110px 0;background:var(--ink)}
-.cta-band h2{font-size:clamp(32px,4.6vw,52px)}
-footer.site{padding:84px 0 44px}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
-.reveal.in{opacity:1;transform:none}
-.marquee{overflow:hidden;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);padding:16px 0;white-space:nowrap}
-.marquee div{display:inline-block;animation:mq 28s linear infinite;font-family:Inter,sans-serif;font-size:12px;letter-spacing:.4em;opacity:.65}
-@keyframes mq{to{transform:translateX(-50%)}}
-.tbl{border-radius:4px;box-shadow:0 24px 60px rgba(0,0,0,.07)}
-.tbl th{letter-spacing:.14em;font-size:11.5px;padding:18px}
-.tbl td{padding:19px 18px}
-.chatbox{border-radius:4px;box-shadow:0 30px 70px rgba(0,0,0,.09);padding:34px}
-.msg{line-height:1.9}
-@media(max-width:820px){
- .wrap{padding:0 20px}
- .hero-grid{grid-template-columns:1fr;min-height:0}
- .hero-copy{padding:52px 0 40px}
- .hero-img img{min-height:380px;height:380px}
- h1{font-size:clamp(34px,9.5vw,44px)}
- section.blk{padding:64px 0}
- .cards,.flow{grid-template-columns:1fr}
- .card,.step{padding:28px 0}
- .card+.card,.step+.step{padding-left:0;border-left:0}
- .stats{grid-template-columns:repeat(3,1fr)}
- .stat{padding:20px 12px}.stat b{font-size:17px}
- .split img{height:320px}
- .panel{padding:26px 22px}
- .hbar{padding:12px 0}
-}
-
-:root{--bg:#f7f5f0;--ink:#1a1d24;--acc:#c96f2e;--acc2:#1a1d24;--soft:#efe9dd;--font:'Shippori Mincho',serif;--radius:14px}
-.hero{padding:110px 0 84px;background:#14161c;color:#f5f1e8}
-.hero h1{font-size:clamp(46px,7.5vw,92px)}
-.hero .lead{color:#cfc9bb}
-.hero .stat{border-left-color:rgba(255,255,255,.18)}
-.hero .stat span{color:#a49d8d}
-.hero .btn.ghost{color:#f5f1e8;border-color:#f5f1e8}
-.wcard{border-radius:4px;border-color:#e3dccb}
-.wcard img{height:320px;transition:transform .6s ease}
-.wcard:hover img{transform:scale(1.05)}
-.wb h3{font-family:var(--font);font-size:25px;font-weight:600}
-.appthumb{height:320px}
-.appthumb b{font-size:36px}
-.wgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.wcard{background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;border:1px solid #e7e0d2;transition:transform .2s,box-shadow .2s;display:block}
-.wcard:hover{transform:translateY(-4px);box-shadow:0 24px 48px rgba(0,0,0,.12)}
-.wcard img{width:100%;height:260px;object-fit:cover}
-.appthumb{height:260px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
-.appthumb span{font-size:11px;letter-spacing:.32em;opacity:.8}
-.appthumb b{font-family:var(--font);font-size:30px;margin-top:8px}
-.wb{padding:24px 26px 26px}.tag{font-size:12px;font-weight:700;color:var(--acc);letter-spacing:.08em}
-.wb h3{font-size:21px;margin:8px 0 6px}.wb p{font-size:14.5px;opacity:.78}
-.meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:13.5px;font-weight:700}
-.meta .go{margin-left:auto;color:var(--acc)}
-@media(max-width:820px){.wgrid{grid-template-columns:1fr}.wcard img,.appthumb{height:210px}.hero{padding:52px 0 40px}}
+<title>LUKE 制作サンプル一覧｜Web・業務アプリ・AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600;800&family=Kaisei+Decol&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Archivo:wght@600;800;900&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Zen Kaku Gothic New','Noto Sans CJK JP',sans-serif;background:#101318;color:#eef1f5;line-height:1.75;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 26px}
+.samplebar{background:#000;color:#bbb;font-size:11.5px;text-align:center;padding:8px;letter-spacing:.14em}
+header.site{position:sticky;top:0;z-index:60;background:rgba(16,19,24,.92);backdrop-filter:blur(10px);border-bottom:1px solid #262c36}
+.hbar{display:flex;align-items:center;gap:18px;padding:16px 0}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;letter-spacing:.14em;text-decoration:none;line-height:1.1}
+.logo small{display:block;font-family:Inter,sans-serif;font-size:9px;letter-spacing:.42em;color:#c9a86a}
+nav.main{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+nav.main a{text-decoration:none;font-size:13.5px;font-weight:700;padding:9px 16px;border:1px solid #39424f;border-radius:999px}
+.hero{padding:96px 0 64px;background:radial-gradient(1000px 520px at 90% -10%,rgba(201,168,106,.22),transparent 60%)}
+.eyebrow{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.44em;color:#c9a86a;font-weight:700;margin-bottom:20px}
+h1{font-size:clamp(38px,6.4vw,72px);line-height:1.32;font-weight:900}
+h1 .thin{font-family:'Shippori Mincho',serif;font-weight:600}
+.lead{margin-top:24px;font-size:17.5px;opacity:.82;max-width:40em;line-height:2}
+.moodline{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
+.moodline span{border:1px solid #39424f;border-radius:999px;padding:8px 18px;font-size:13.5px;font-weight:700}
+section.blk{padding:72px 0}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.4}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 34px}
+.chip{border:1.5px solid #39424f;background:transparent;color:#eef1f5;border-radius:999px;padding:10px 22px;font-weight:700;cursor:pointer;font-size:14.5px}
+.chip.on{background:#eef1f5;color:#101318}
+.tools input{flex:1;min-width:220px;background:#171c23;border:1.5px solid #39424f;border-radius:999px;padding:12px 20px;color:#eef1f5;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.wcard{background:#171c23;border:1px solid #262c36;border-radius:18px;overflow:hidden;text-decoration:none;transition:.3s}
+.wcard:hover{transform:translateY(-5px);border-color:#c9a86a}
+.wcard img{height:210px;width:100%;object-fit:cover}
+.wb{padding:20px 22px}.tag{font-size:12px;letter-spacing:.08em;color:#c9a86a;font-weight:700}
+.wb h3{font-size:19px;margin:7px 0 4px}.style{font-size:14px;opacity:.85}.meta{font-size:13px;opacity:.6;margin-top:8px}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.price{border:1px solid #262c36;border-radius:18px;padding:30px;background:#141920}
+.price b{font-family:'Cormorant Garamond',serif;font-size:38px;color:#c9a86a;display:block}
+footer.site{background:#0a0d11;padding:64px 0 40px;border-top:1px solid #262c36}
+footer.site .note{font-size:12.5px;opacity:.6;line-height:1.9;margin-top:26px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.prices{grid-template-columns:1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.wrap{padding:0 20px}.hero{padding:64px 0 44px}}
 </style></head><body>
-<div class="samplebar">すべてサンプル制作です（架空名・サンプルデータ）</div>
+<div class="samplebar">LUKE 制作サンプル（架空の店舗・企業／サンプルデータ）</div>
 <header class="site"><div class="wrap hbar"><a class="logo" href="index.html">LUKE<small>WEB / APP / AI</small></a>
-<nav class="main"><a href="#works" class="on">制作サンプル</a><a href="#about">できること</a><a href="#price">参考価格</a></nav></div></header>
-<section class="hero"><div class="wrap"><div class="eyebrow">PORTFOLIO — 14 WORKS</div>
-<h1>現場の改善を、<br><em style="font-family:'Cormorant Garamond',serif;font-weight:500">touchable</em> な形で。</h1>
-<p class="lead">Webサイト・LP、業務アプリ、AI導入・業務自動化の制作サンプル14作品です。画像ではなく、実際にページ遷移・予約・検索・集計が動くデモとしてご覧いただけます。</p>
-<div class="hero-cta"><a class="btn acc" href="#works">作品を見る</a><a class="btn ghost" href="#about">できること</a></div>
-<div class="stats" style="margin:48px 0 0"><div class="stat"><b>14作品</b><span>Web 8業種＋業務アプリ 6種</span></div>
-<div class="stat"><b>全42画面</b><span>スマホ・PC両対応／実際に操作可能</span></div>
-<div class="stat"><b>1日104h→54h</b><span>現場運営での総労働時間削減実績</span></div></div></div></section>
-<section class="blk" id="works"><div class="wrap"><div class="sec-head"><div class="eyebrow">WORKS</div><h2>制作サンプル</h2>
-<p>業種・カテゴリで絞り込めます。各作品は3画面構成で、予約フォーム・カート・検索・状態変更などが実際に動きます。</p></div>
-<div class="search"><input class="in" id="wsearch" placeholder="業種・作品名で検索（例：サロン、EC、勤怠）"></div>
-<div class="chips"><button class="chip on" data-filter="all">すべて</button><button class="chip" data-filter="web">Webサイト・LP</button><button class="chip" data-filter="app">業務アプリ</button></div>
-<div class="wgrid"><a class="wcard" data-cat="web" data-search="美容サロン LUMIÈRE" href="01-beauty-salon/01-hp-top.html">
-<img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1400&q=80" alt="LUMIÈRE"><div class="wb"><span class="tag">Webサイト・LP｜美容サロン</span>
-<h3>LUMIÈRE</h3><p>骨格と髪質を見極めたカットと、ダメージを抑えるカラーで、朝の支度が少し楽になる髪へ。完全予約制・貸切サロンです。</p><div class="meta"><span>参考価格 ¥80,000〜（税別）</span><span>制作期間目安 2週間</span><span class="go">デモを開く →</span></div></div></a><a class="wcard" data-cat="web" data-search="EC・物販（Shopify） HINOKI &amp; CO." href="02-ec-shopify/01-store-top.html">
-<img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1400&q=80" alt="HINOKI &amp; CO."><div class="wb"><span class="tag">Webサイト・LP｜EC・物販（Shopify）</span>
-<h3>HINOKI &amp; CO.</h3><p>無香料・アルコールフリー。肌に必要なものだけを、続けやすい価格でお届けします。</p><div class="meta"><span>参考価格 ¥50,000〜（税別）</span><span>制作期間目安 2週間</span><span class="go">デモを開く →</span></div></div></a><a class="wcard" data-cat="web" data-search="美容クリニック ルミナ美容クリニック" href="03-beauty-clinic/01-lp-top.html">
-<img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=80" alt="ルミナ美容クリニック"><div class="wb"><span class="tag">Webサイト・LP｜美容クリニック</span>
-<h3>ルミナ美容クリニック</h3><p>医師が診察から施術まで担当。追加料金なし。カウンセリング当日の契約を迫ることはありません。</p><div class="meta"><span>参考価格 ¥80,000〜（税別）</span><span>制作期間目安 2週間</span><span class="go">デモを開く →</span></div></div></a><a class="wcard" data-cat="web" data-search="建設・現場 株式会社アオバ建設" href="04-construction/01-recruit-lp.html">
-<img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=80" alt="株式会社アオバ建設"><div class="wb"><span class="tag">Webサイト・LP｜建設・現場</span>
-<h3>株式会社アオバ建設</h3><p>未経験から施工管理へ。資格取得支援と週休2日で、長く働ける現場をつくります。2027年度 新卒・中途採用。</p><div class="meta"><span>参考価格 ¥100,000〜（税別）</span><span>制作期間目安 3週間</span><span class="go">デモを開く →</span></div></div></a><a class="wcard" data-cat="web" data-search="教育・講座 まなびラボ" href="05-education/01-lp-top.html">
-<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80" alt="まなびラボ"><div class="wb"><span class="tag">Webサイト・LP｜教育・講座</span>
-<h3>まなびラボ</h3><p>小3〜中3、オンライン＋通塾。少人数クラスとAI演習で、つまずいた所をその日のうちに解消します。</p><div class="meta"><span>参考価格 ¥50,000〜（税別）</span><span>制作期間目安 2週間</span><span class="go">デモを開く →</span></div></div></a><a class="wcard" data-cat="web" data-search="飲食・カフェ cafe こもれび" href="06-cafe/01-hp-top.html">
-<img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1400&q=80" alt="cafe こもれび"><div class="wb"><span class="tag">Webサイト・LP｜飲食・カフェ</span>
-<h3>cafe こもれび</h3><p>自家焙煎のコーヒーと、毎朝焼くスコーン。本を読む人も、ぼんやりする人も、どうぞ。</p><div class="meta"><span>参考価格 ¥50,000〜（税別）</span><span>制作期間目安 2週間</span><span class="go">デモを開く →</span></div></div></a><a class="wcard" data-cat="web" data-search="士業・専門職 あおぞら税理士事務所" href="07-professional/01-hp-top.html">
-<img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1400&q=80" alt="あおぞら税理士事務所"><div class="wb"><span class="tag">Webサイト・LP｜士業・専門職</span>
-<h3>あおぞら税理士事務所</h3><p>創業支援から月次決算、相続・事業承継まで。税理士が直接対応し、専門用語を使わずに説明します。</p><div class="meta"><span>参考価格 ¥80,000〜（税別）</span><span>制作期間目安 2週間</span><span class="go">デモを開く →</span></div></div></a><a class="wcard" data-cat="web" data-search="業務自動化・AI SampleWorks" href="08-automation-ai/01-dashboard.html">
-<img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80" alt="SampleWorks"><div class="wb"><span class="tag">Webサイト・LP｜業務自動化・AI</span>
-<h3>SampleWorks</h3><p>請求書発行・勤怠集計・問い合わせ対応を自動化。人は最終確認だけに集中できます。（架空企業での試算サンプル）</p><div class="meta"><span>参考価格 ¥30,000〜（税別）</span><span>制作期間目安 1週間〜</span><span class="go">デモを開く →</span></div></div></a><a class="wcard app" data-cat="app" data-search="建設・現場 現場台帳アプリ" href="01-genba-ledger/01-phone-report.html">
-<div class="appthumb" style="background:linear-gradient(135deg,#14202e,#e8a33d)"><span>GENBA LEDGER</span><b>現場台帳アプリ</b></div>
-<div class="wb"><span class="tag">業務アプリ｜建設・現場</span><h3>現場台帳アプリ</h3><p>紙の日報とLINE写真を、現場からそのまま台帳へ。日報は3タップで提出できます。</p>
-<div class="meta"><span>参考価格 ¥300,000〜（税別）</span><span>制作期間目安 4週間〜</span><span class="go">デモを開く →</span></div></div></a><a class="wcard app" data-cat="app" data-search="美容サロン 予約・顧客台帳アプリ" href="02-salon-booking/01-phone-booking.html">
-<div class="appthumb" style="background:linear-gradient(135deg,#3a332a,#b49b6d)"><span>SALON LEDGER</span><b>予約・顧客台帳アプリ</b></div>
-<div class="wb"><span class="tag">業務アプリ｜美容サロン</span><h3>予約・顧客台帳アプリ</h3><p>サロン・店舗向け。予約カレンダーと顧客カルテがつながり、ダブルブッキングを防ぎます。</p>
-<div class="meta"><span>参考価格 ¥300,000〜（税別）</span><span>制作期間目安 4週間〜</span><span class="go">デモを開く →</span></div></div></a><a class="wcard app" data-cat="app" data-search="店舗・現場全般 勤怠・シフト管理アプリ" href="03-attendance-shift/01-attendance.html">
-<div class="appthumb" style="background:linear-gradient(135deg,#16233f,#2b5ea7)"><span>WORKFORCE APP</span><b>勤怠・シフト管理アプリ</b></div>
-<div class="wb"><span class="tag">業務アプリ｜店舗・現場全般</span><h3>勤怠・シフト管理アプリ</h3><p>打刻・差異チェック・集計までを仕組み化。現場では総労働時間1日104時間→54時間の削減実績を土台にしています。</p>
-<div class="meta"><span>参考価格 ¥300,000〜（税別）</span><span>制作期間目安 4週間〜</span><span class="go">デモを開く →</span></div></div></a><a class="wcard app" data-cat="app" data-search="全業種 AI業務アシスタント" href="04-ai-assistant/01-chat.html">
-<div class="appthumb" style="background:linear-gradient(135deg,#16233f,#2563eb)"><span>AI ASSISTANT APP</span><b>AI業務アシスタント</b></div>
-<div class="wb"><span class="tag">業務アプリ｜全業種</span><h3>AI業務アシスタント</h3><p>分類・要約・下書き作成をチャット形式で依頼。最終確認は人が行う設計です。</p>
-<div class="meta"><span>参考価格 ¥300,000〜（税別）</span><span>制作期間目安 4週間〜</span><span class="go">デモを開く →</span></div></div></a><a class="wcard app" data-cat="app" data-search="EC・物販 在庫・受注管理アプリ" href="05-inventory-orders/01-orders.html">
-<div class="appthumb" style="background:linear-gradient(135deg,#20241f,#5b7553)"><span>EC BACKYARD APP</span><b>在庫・受注管理アプリ</b></div>
-<div class="wb"><span class="tag">業務アプリ｜EC・物販</span><h3>在庫・受注管理アプリ</h3><p>EC・小売向け。注文対応と在庫確認の往復をなくし、欠品前にアラートします。</p>
-<div class="meta"><span>参考価格 ¥300,000〜（税別）</span><span>制作期間目安 4週間〜</span><span class="go">デモを開く →</span></div></div></a><a class="wcard app" data-cat="app" data-search="家庭・個人向け 家庭支援アプリ" href="06-home-support/01-phone-home.html">
-<div class="appthumb" style="background:linear-gradient(135deg,#2b2b3a,#f08c2e)"><span>HOME SUPPORT</span><b>家庭支援アプリ</b></div>
-<div class="wb"><span class="tag">業務アプリ｜家庭・個人向け</span><h3>家庭支援アプリ</h3><p>家庭の「やること」とお金の流れを、ひとつのアプリに。LUKEの第一号プロダクトとして開発中です。</p>
-<div class="meta"><span>参考価格 ¥200,000〜（税別）</span><span>制作期間目安 3週間〜</span><span class="go">デモを開く →</span></div></div></a></div></div></section>
-<section class="blk alt" id="about"><div class="wrap"><div class="sec-head"><div class="eyebrow">SERVICES</div><h2>できること</h2></div>
-<div class="cards">
-<div class="card"><div class="num">01</div><h3>Webサイト・LP制作</h3><p>集客LP、店舗HP、EC構築、LINE公式連携まで。予約・申込導線の設計を含めて制作します。</p></div>
-<div class="card"><div class="num">02</div><h3>業務アプリ開発</h3><p>現場台帳、予約・顧客台帳、勤怠・シフト、在庫・受注管理など、現場の実務に合わせたアプリを開発します。</p></div>
-<div class="card"><div class="num">03</div><h3>AI導入・業務自動化</h3><p>問い合わせ対応、集計・レポート、文章作成の自動化。既存ツールにAIを組み込みます。</p></div></div></div></section>
-<section class="blk" id="price"><div class="wrap"><div class="sec-head"><div class="eyebrow">PRICE</div><h2>参考価格</h2>
-<p>内容により変動します。まずは業務・目的の棚卸しからご相談ください。</p></div>
-<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>種別</th><th>参考価格</th><th>制作期間目安</th></tr></thead><tbody>
-<tr><td><b>LP・店舗HP</b></td><td>¥50,000〜</td><td>2週間</td></tr>
-<tr><td><b>EC構築（Shopify）</b></td><td>¥50,000〜</td><td>2週間</td></tr>
-<tr><td><b>AI導入・業務自動化</b></td><td>¥30,000〜</td><td>1週間〜</td></tr>
-<tr><td><b>業務アプリ開発</b></td><td>¥200,000〜</td><td>3〜4週間〜</td></tr>
-</tbody></table></div></div></section>
-<footer class="site"><div class="wrap"><div class="cols">
-<div><div class="logo" style="color:inherit">LUKE<small>WEB / APP / AI</small></div>
-<p style="margin-top:16px;font-size:14px;opacity:.8;max-width:26em">業務アプリ・Webサイトの制作と、AI導入・業務自動化。現場の改善を実装まで担います。</p></div>
-<div><h4>MENU</h4><a href="#works">制作サンプル</a><a href="#about">できること</a><a href="#price">参考価格</a></div>
-<div><h4>WORKS</h4><a href="01-beauty-salon/01-hp-top.html">美容サロンHP</a><a href="01-genba-ledger/01-phone-report.html">現場台帳アプリ</a><a href="08-automation-ai/01-dashboard.html">業務自動化・AI</a></div></div>
-<p class="note">※本ページの作品はすべてLUKEの制作サンプルです。店舗名・企業名・価格は架空／サンプル表示で、実在の企業・店舗ではありません（総労働時間104h→54hは本人の現場運営における実績で、サンプル数値ではありません）。フォーム送信・保存は行われません。<br>© LUKE — 制作サンプル一覧</p></div></footer>
+<nav class="main"><a href="#works">制作サンプル</a><a href="#price">参考価格</a></nav></div></header>
+<section class="hero"><div class="wrap">
+<div class="eyebrow">PORTFOLIO — 14 WORKS / 42 SCREENS</div>
+<h1>業種ごとに、<span class="thin">雰囲気を変えて</span>作ります。</h1>
+<p class="lead">美容サロンの余白と明朝、建設の黒×黄、カフェの手書き、士業の紺×金——Web8業種はレイアウト・書体・コピー・操作の型まで変え、業務アプリ6種は現場ごとのUIで設計した14作品42画面です。すべて実際に触って操作できます。</p>
+<div class="moodline"><span>明朝の余白</span><span>商品グリッド</span><span>清潔感</span><span>黒×黄</span><span>ポップ</span><span>手書き</span><span>紺×金</span><span>ダークテック</span><span>業務UI</span></div>
+</div></section>
+<section class="blk" id="works" style="padding-top:10px"><div class="wrap">
+<div class="eyebrow">WORKS</div><h2>制作サンプル</h2>
+<div class="tools">
+<button class="chip on" data-filter="all">すべて</button>
+<button class="chip" data-filter="web">Webサイト・LP</button>
+<button class="chip" data-filter="app">業務アプリ</button>
+<input id="wsearch" placeholder="業種・雰囲気で検索（例：カフェ、手書き）">
+</div>
+<div class="grid"><a class="wcard" data-cat="web" data-search="美容サロン LUMIÈRE 余白と明朝・縦書き" href="01-beauty-salon/01-hp-top.html">
+<img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1400&q=80" alt="LUMIÈRE"><div class="wb">
+<span class="tag">Webサイト・LP｜美容サロン</span>
+<h3>LUMIÈRE</h3><p class="style">雰囲気：余白と明朝・縦書き</p>
+<p class="meta">参考価格 ¥80,000〜（税別）／2週間　全3画面・操作可能</p></div></a><a class="wcard" data-cat="web" data-search="EC・物販（Shopify） HINOKI &amp; CO. 商品グリッドEC" href="02-ec-shopify/01-store-top.html">
+<img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1400&q=80" alt="HINOKI &amp; CO."><div class="wb">
+<span class="tag">Webサイト・LP｜EC・物販（Shopify）</span>
+<h3>HINOKI &amp; CO.</h3><p class="style">雰囲気：商品グリッドEC</p>
+<p class="meta">参考価格 ¥50,000〜（税別）／2週間　全3画面・操作可能</p></div></a><a class="wcard" data-cat="web" data-search="美容クリニック ルミナ美容クリニック 清潔感と信頼・価格前面" href="03-beauty-clinic/01-lp-top.html">
+<img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=80" alt="ルミナ美容クリニック"><div class="wb">
+<span class="tag">Webサイト・LP｜美容クリニック</span>
+<h3>ルミナ美容クリニック</h3><p class="style">雰囲気：清潔感と信頼・価格前面</p>
+<p class="meta">参考価格 ¥80,000〜（税別）／2週間　全3画面・操作可能</p></div></a><a class="wcard" data-cat="web" data-search="建設・現場 株式会社アオバ建設 黒×黄・力強い採用LP" href="04-construction/01-recruit-lp.html">
+<img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=80" alt="株式会社アオバ建設"><div class="wb">
+<span class="tag">Webサイト・LP｜建設・現場</span>
+<h3>株式会社アオバ建設</h3><p class="style">雰囲気：黒×黄・力強い採用LP</p>
+<p class="meta">参考価格 ¥100,000〜（税別）／3週間　全3画面・操作可能</p></div></a><a class="wcard" data-cat="web" data-search="教育・講座 まなびラボ ポップ・丸ゴ・吹き出し" href="05-education/01-lp-top.html">
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80" alt="まなびラボ"><div class="wb">
+<span class="tag">Webサイト・LP｜教育・講座</span>
+<h3>まなびラボ</h3><p class="style">雰囲気：ポップ・丸ゴ・吹き出し</p>
+<p class="meta">参考価格 ¥50,000〜（税別）／2週間　全3画面・操作可能</p></div></a><a class="wcard" data-cat="web" data-search="飲食・カフェ cafe こもれび 紙と手書き・黒板メニュー" href="06-cafe/01-hp-top.html">
+<img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1400&q=80" alt="cafe こもれび"><div class="wb">
+<span class="tag">Webサイト・LP｜飲食・カフェ</span>
+<h3>cafe こもれび</h3><p class="style">雰囲気：紙と手書き・黒板メニュー</p>
+<p class="meta">参考価格 ¥50,000〜（税別）／2週間　全3画面・操作可能</p></div></a><a class="wcard" data-cat="web" data-search="士業・専門職 あおぞら税理士事務所 紺×金・堅実" href="07-professional/01-hp-top.html">
+<img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1400&q=80" alt="あおぞら税理士事務所"><div class="wb">
+<span class="tag">Webサイト・LP｜士業・専門職</span>
+<h3>あおぞら税理士事務所</h3><p class="style">雰囲気：紺×金・堅実</p>
+<p class="meta">参考価格 ¥80,000〜（税別）／2週間　全3画面・操作可能</p></div></a><a class="wcard" data-cat="web" data-search="業務自動化・AI SampleWorks ダークテック・チャート" href="08-automation-ai/01-dashboard.html">
+<img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80" alt="SampleWorks"><div class="wb">
+<span class="tag">Webサイト・LP｜業務自動化・AI</span>
+<h3>SampleWorks</h3><p class="style">雰囲気：ダークテック・チャート</p>
+<p class="meta">参考価格 ¥30,000〜（税別）／1週間〜　全3画面・操作可能</p></div></a><a class="wcard" data-cat="app" data-search="建設・現場 現場台帳アプリ 現場ダッシュボード" href="01-genba-ledger/01-phone-report.html">
+<img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=80" alt="現場台帳アプリ"><div class="wb">
+<span class="tag">業務アプリ｜建設・現場</span>
+<h3>現場台帳アプリ</h3><p class="style">雰囲気：現場ダッシュボード</p>
+<p class="meta">参考価格 ¥300,000〜（税別）／4週間〜　全3画面・操作可能</p></div></a><a class="wcard" data-cat="app" data-search="美容サロン 予約・顧客台帳アプリ 予約カレンダーUI" href="02-salon-booking/01-phone-booking.html">
+<img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1400&q=80" alt="予約・顧客台帳アプリ"><div class="wb">
+<span class="tag">業務アプリ｜美容サロン</span>
+<h3>予約・顧客台帳アプリ</h3><p class="style">雰囲気：予約カレンダーUI</p>
+<p class="meta">参考価格 ¥300,000〜（税別）／4週間〜　全3画面・操作可能</p></div></a><a class="wcard" data-cat="app" data-search="店舗・現場全般 勤怠・シフト管理アプリ 勤怠管理テーブル" href="03-attendance-shift/01-attendance.html">
+<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80" alt="勤怠・シフト管理アプリ"><div class="wb">
+<span class="tag">業務アプリ｜店舗・現場全般</span>
+<h3>勤怠・シフト管理アプリ</h3><p class="style">雰囲気：勤怠管理テーブル</p>
+<p class="meta">参考価格 ¥300,000〜（税別）／4週間〜　全3画面・操作可能</p></div></a><a class="wcard" data-cat="app" data-search="全業種 AI業務アシスタント AIチャットUI" href="04-ai-assistant/01-chat.html">
+<img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&q=80" alt="AI業務アシスタント"><div class="wb">
+<span class="tag">業務アプリ｜全業種</span>
+<h3>AI業務アシスタント</h3><p class="style">雰囲気：AIチャットUI</p>
+<p class="meta">参考価格 ¥300,000〜（税別）／4週間〜　全3画面・操作可能</p></div></a><a class="wcard" data-cat="app" data-search="EC・物販 在庫・受注管理アプリ 受注・在庫管理UI" href="05-inventory-orders/01-orders.html">
+<img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1400&q=80" alt="在庫・受注管理アプリ"><div class="wb">
+<span class="tag">業務アプリ｜EC・物販</span>
+<h3>在庫・受注管理アプリ</h3><p class="style">雰囲気：受注・在庫管理UI</p>
+<p class="meta">参考価格 ¥300,000〜（税別）／4週間〜　全3画面・操作可能</p></div></a><a class="wcard" data-cat="app" data-search="家庭・個人向け 家庭支援アプリ スマホアプリUI" href="06-home-support/01-phone-home.html">
+<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=80" alt="家庭支援アプリ"><div class="wb">
+<span class="tag">業務アプリ｜家庭・個人向け</span>
+<h3>家庭支援アプリ</h3><p class="style">雰囲気：スマホアプリUI</p>
+<p class="meta">参考価格 ¥200,000〜（税別）／3週間〜　全3画面・操作可能</p></div></a></div>
+</div></section>
+<section class="blk" id="price" style="padding-top:0"><div class="wrap">
+<div class="eyebrow">PRICE</div><h2>参考価格（税別）</h2>
+<div class="prices">
+<div class="price"><b>¥50,000〜</b><p>集客LP・EC初期支援<br>制作期間目安 2週間</p></div>
+<div class="price"><b>¥80,000〜</b><p>ホームページ制作<br>制作期間目安 2〜3週間</p></div>
+<div class="price"><b>¥300,000〜</b><p>業務アプリ開発<br>制作期間目安 4週間〜</p></div>
+</div>
+<p style="margin-top:22px;font-size:14px;opacity:.7">※要件により変動します。まずは業務の棚卸しからご相談ください。</p>
+</div></section>
+<footer class="site"><div class="wrap">
+<div class="logo">LUKE<small>WEB / APP / AI</small></div>
+<p class="note">※本ページの作品はすべてポートフォリオ用のサンプル制作です。店舗・企業・価格・数値は架空／サンプル表示で、実在の企業・店舗ではありません。フォーム・予約・注文はデモ動作で、送信・保存はされません。写真はUnsplashのフリー素材を使用しています。</p>
+</div></footer>
 <script>
 function yen(n){return '¥'+Number(n).toLocaleString('ja-JP')}
 document.querySelectorAll('[data-filter]').forEach(function(b){b.onclick=function(){
