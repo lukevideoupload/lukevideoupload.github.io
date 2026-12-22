@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>進捗ダッシュボード｜現場台帳アプリ（LUKE制作サンプル）</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<title>進捗ダッシュボード｜現場台帳アプリ（LUKE制作サンプル）</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>:root{--bg:#f5f7fa;--ink:#14202e;--acc:#e8a33d;--acc2:#14202e;--soft:#e8edf3;--font:'Zen Kaku Gothic New',sans-serif;--radius:12px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -116,18 +116,102 @@ input[type=range]{width:100%;accent-color:var(--acc);height:36px}
  section.blk{padding:44px 0}
  .tbl th,.tbl td{padding:12px 12px;font-size:14px}
 }
+
+/* ===== v3 premium layer ===== */
+::selection{background:var(--acc);color:#fff}
+body{letter-spacing:.01em}
+.wrap{max-width:1240px;padding:0 28px}
+.samplebar{background:#111;color:#ddd;font-size:11.5px;letter-spacing:.14em;padding:8px 14px}
+header.site{background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.hbar{padding:18px 0}
+.logo{font-size:24px;letter-spacing:.14em}
+.logo small{font-family:Inter,sans-serif;font-size:9px;letter-spacing:.42em}
+nav.main a{font-size:13.5px;letter-spacing:.08em;padding:9px 16px;border:1px solid transparent}
+nav.main a:hover{border-color:color-mix(in srgb,var(--ink) 25%,transparent);background:transparent}
+.btn{padding:17px 38px;letter-spacing:.1em;font-size:15px;transition:.25s;border-radius:999px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.eyebrow{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.44em}
+.eyebrow:before{content:"";display:inline-block;width:34px;height:1px;background:var(--acc);vertical-align:middle;margin-right:14px}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1.28;letter-spacing:.02em;font-weight:600}
+h2{font-size:clamp(30px,4.2vw,46px);line-height:1.4;font-weight:600}
+.lead{font-size:17.5px;line-height:2;opacity:.78}
+.hero{padding:0 0 0}
+.hero-grid{grid-template-columns:1.02fr .98fr;gap:0;align-items:stretch;min-height:640px}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:84px 64px 84px 0}
+.hero-img{border-radius:0;box-shadow:none;position:relative;overflow:hidden}
+.hero-img img{height:100%;min-height:640px;transform:scale(1.02);transition:transform 6s ease}
+.hero:hover .hero-img img{transform:scale(1.08)}
+.hero-img:after{content:attr(data-cap);position:absolute;left:22px;bottom:20px;color:#fff;font-family:Inter,sans-serif;font-size:11px;letter-spacing:.34em;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hero-stats{border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent);margin:0 0 0}
+.stats{gap:0;margin:0}
+.stat{background:transparent;border:0;border-left:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:0;padding:30px 28px}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{font-size:27px;font-weight:600}
+.stat span{font-size:13px;letter-spacing:.04em}
+section.blk{padding:104px 0}
+.sec-head{margin-bottom:52px}
+.cards{gap:0;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.card{background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:0;padding:36px 30px 36px 0}
+.card+.card{padding-left:30px;border-left:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.card .num{font-family:'Cormorant Garamond',serif;font-size:34px;font-style:italic;letter-spacing:0}
+.card h3{font-size:21px;margin:14px 0 10px}
+.card p{font-size:15px;line-height:1.95}
+.split{gap:64px}
+.split img{border-radius:2px;height:520px}
+.chip{border-radius:999px;padding:10px 22px;letter-spacing:.06em;background:transparent}
+.menu-list{gap:0;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.mi{background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 13%,transparent);border-radius:0;padding:28px 6px}
+.mi h3{font-size:19px}
+.mi .pr{font-family:'Cormorant Garamond',serif;font-size:27px}
+.panel{border-radius:4px;box-shadow:0 30px 70px rgba(0,0,0,.09);padding:40px}
+.flow{gap:0;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.step{background:transparent;border:0;border-top:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:0;padding:34px 28px 34px 0}
+.step+.step{padding-left:28px;border-left:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.step .n{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:44px}
+.faq{border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:0;background:transparent;margin:0}
+.faq button{background:transparent;padding:26px 4px;font-size:17px}
+.faq .a{padding:0 4px 28px;line-height:2}
+.cta-band{padding:110px 0;background:var(--ink)}
+.cta-band h2{font-size:clamp(32px,4.6vw,52px)}
+footer.site{padding:84px 0 44px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.marquee{overflow:hidden;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);padding:16px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 28s linear infinite;font-family:Inter,sans-serif;font-size:12px;letter-spacing:.4em;opacity:.65}
+@keyframes mq{to{transform:translateX(-50%)}}
+.tbl{border-radius:4px;box-shadow:0 24px 60px rgba(0,0,0,.07)}
+.tbl th{letter-spacing:.14em;font-size:11.5px;padding:18px}
+.tbl td{padding:19px 18px}
+.chatbox{border-radius:4px;box-shadow:0 30px 70px rgba(0,0,0,.09);padding:34px}
+.msg{line-height:1.9}
+@media(max-width:820px){
+ .wrap{padding:0 20px}
+ .hero-grid{grid-template-columns:1fr;min-height:0}
+ .hero-copy{padding:52px 0 40px}
+ .hero-img img{min-height:380px;height:380px}
+ h1{font-size:clamp(34px,9.5vw,44px)}
+ section.blk{padding:64px 0}
+ .cards,.flow{grid-template-columns:1fr}
+ .card,.step{padding:28px 0}
+ .card+.card,.step+.step{padding-left:0;border-left:0}
+ .stats{grid-template-columns:repeat(3,1fr)}
+ .stat{padding:20px 12px}.stat b{font-size:17px}
+ .split img{height:320px}
+ .panel{padding:26px 22px}
+ .hbar{padding:12px 0}
+}
 </style></head><body>
 <div class="samplebar">LUKE 制作サンプル（架空の店舗・企業／サンプルデータ）　<a href="../index.html">← 作品一覧へ戻る</a></div><header class="site"><div class="wrap hbar"><a class="logo" href="01-phone-report.html">現場台帳アプリ<small>GENBA LEDGER</small></a><nav class="main"><a href="01-phone-report.html" class="">日報入力</a><a href="02-dashboard.html" class="on">進捗ダッシュボード</a><a href="03-features.html" class="">機能・構成</a></nav></div></header><section class="hero" style="padding-bottom:24px"><div class="wrap">
 <div class="eyebrow">GENBA LEDGER ／ 建設・現場</div><h1 style="font-size:clamp(30px,4.4vw,48px)">進捗ダッシュボード</h1>
-<p class="lead">紙の日報とLINE写真を、現場からそのまま台帳へ。日報は3タップで提出できます。</p></div></section><div class="wrap"><div class="stats"><div class="stat"><b>本日の日報提出</b><span>18 / 20件</span></div><div class="stat"><b>今週の写真報告</b><span>342枚</span></div><div class="stat"><b>遅延アラート</b><span>2現場</span></div></div></div><section class="blk" style="padding-top:10px"><div class="wrap"><div class="panel"><h3>進捗ダッシュボード（サンプルデータ）</h3><p class="sub">検索・状態変更が実際に動きます</p><div class="search"><input class="in" id="tblsearch" placeholder="キーワードで検索（例：発送待ち）"></div><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>項目</th><th>内容</th><th>状態（タップで変更）</th></tr></thead><tbody id="tblbody"><tr><td><b>A棟 躯体工事</b></td><td>進捗 68%</td><td><button class="badge ok" data-status title="タップで状態変更">順調</button></td></tr><tr><td><b>B棟 基礎工事</b></td><td>進捗 42%</td><td><button class="badge ok" data-status title="タップで状態変更">順調</button></td></tr><tr><td><b>外構・舗装</b></td><td>進捗 15%</td><td><button class="badge warn" data-status title="タップで状態変更">要確認</button></td></tr><tr><td><b>設備・電気</b></td><td>進捗 55%</td><td><button class="badge warn" data-status title="タップで状態変更">要確認</button></td></tr></tbody></table></div>
+<p class="lead">紙の日報とLINE写真を、現場からそのまま台帳へ。日報は3タップで提出できます。</p></div></section><div class="wrap hero-stats"><div class="stats"><div class="stat"><b>本日の日報提出</b><span>18 / 20件</span></div><div class="stat"><b>今週の写真報告</b><span>342枚</span></div><div class="stat"><b>遅延アラート</b><span>2現場</span></div></div></div><section class="blk" style="padding-top:10px"><div class="wrap"><div class="panel"><h3>進捗ダッシュボード（サンプルデータ）</h3><p class="sub">検索・状態変更が実際に動きます</p><div class="search"><input class="in" id="tblsearch" placeholder="キーワードで検索"></div><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>項目</th><th>内容</th><th>状態（タップで変更）</th></tr></thead><tbody id="tblbody"><tr><td><b>A棟 躯体工事</b></td><td>進捗 68%</td><td><button class="badge ok" data-status title="タップで状態変更">順調</button></td></tr><tr><td><b>B棟 基礎工事</b></td><td>進捗 42%</td><td><button class="badge ok" data-status title="タップで状態変更">順調</button></td></tr><tr><td><b>外構・舗装</b></td><td>進捗 15%</td><td><button class="badge warn" data-status title="タップで状態変更">要確認</button></td></tr><tr><td><b>設備・電気</b></td><td>進捗 55%</td><td><button class="badge warn" data-status title="タップで状態変更">要確認</button></td></tr></tbody></table></div>
 <p style="margin-top:14px;font-size:14px">要対応：<b id="badgecount">0</b> 件（状態を変更すると自動で再集計されます）</p></div></div></section><section class="blk"><div class="wrap"><div class="sec-head"><div class="eyebrow">FEATURES</div><h2>主な機能</h2></div><div class="cards"><div class="card"><div class="num">01</div><h3>日報・出面管理</h3><p>作業内容と人工を毎日記録し、月末の集計を自動化。</p></div><div class="card"><div class="num">02</div><h3>写真台帳</h3><p>工程写真を自動整理し、黒板情報とあわせて出力。</p></div><div class="card"><div class="num">03</div><h3>進捗・遅延アラート</h3><p>予定と実績の差を検知し、本部へ通知します。</p></div><div class="card"><div class="num">04</div><h3>協力会社と共有</h3><p>権限を分けて、必要な情報だけを共有できます。</p></div></div></div></section><section class="cta-band"><div class="wrap"><h2>現場台帳アプリのようなアプリを、現場に合わせて。</h2>
 <p>参考価格 ¥300,000〜／制作期間目安 4週間〜。要件整理から運用定着まで対応します。</p>
 <a class="btn acc" href="03-features.html">機能・構成を見る</a></div></section><footer class="site"><div class="wrap"><div class="cols">
 <div><div class="logo" style="color:inherit">現場台帳アプリ<small>GENBA LEDGER</small></div>
 <p style="margin-top:16px;font-size:14px;opacity:.8;max-width:26em">紙の日報とLINE写真を、現場からそのまま台帳へ。日報は3タップで提出できます。</p></div>
 <div><h4>MENU</h4><a href="01-phone-report.html">日報入力</a><a href="02-dashboard.html">進捗ダッシュボード</a><a href="03-features.html">機能・構成</a><a href="../index.html">LUKE 作品一覧</a></div>
-<div><h4>このサンプルについて</h4><a>業種：建設・現場</a><a>参考価格：¥300,000〜</a><a>制作期間目安：4週間〜</a></div></div>
-<p class="note">※本ページはLUKEの制作サンプルです。店舗名・企業名・数値・価格はすべて架空／サンプル表示で、実在の企業・店舗ではありません。フォーム送信・保存は行われません。<br>© LUKE — 制作サンプル</p></div></footer>
+<div><h4>このサンプルについて</h4><a>業種：建設・現場</a><a>参考価格：¥300,000〜（税別）</a><a>制作期間目安：4週間〜</a></div></div>
+<p class="note">※本ページはLUKEの制作サンプルです。店舗名・企業名・価格は架空／サンプル表示で、実在の企業・店舗ではありません。フォーム送信・保存は行われません。<br>© LUKE — 制作サンプル</p></div></footer>
 <script>
 function yen(n){return '¥'+Number(n).toLocaleString('ja-JP')}
 document.querySelectorAll('[data-filter]').forEach(function(b){b.onclick=function(){
@@ -180,4 +264,6 @@ function shiftCheck(){var el=document.getElementById('shiftwarn');if(!el)return;
  var sat=document.querySelectorAll('[data-sat]'),n=0;sat.forEach(function(b){if(b.textContent.trim()!=='休')n++});
  el.textContent=n>=8?'土曜の配置は必要人数（8名）を満たしています。':'土曜は必要人数に対して'+(8-n)+'名不足しています（必要 8名／配置 '+n+'名）。タップでシフトを変更できます。'}
 countBadges();prog();shiftCheck();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.card,.step,.stat,.wcard,.mi,.faq').forEach(function(el){el.classList.add('reveal');io.observe(el)});
 </script></body></html>
